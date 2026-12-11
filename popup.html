@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stillframe</title><link rel="stylesheet" href="popup.css"><script defer src="shared.js"></script><script defer src="popup.js"></script></head>
+<body><header><img src="icons/48.png" alt="" width="32" height="32"><h1>Stillframe</h1><span>for YouTube</span></header>
+<nav aria-label="Settings sections"><button data-tab="focus" aria-pressed="true">Focus</button><button data-tab="filters" aria-pressed="false">Filters</button><button data-tab="studio" aria-pressed="false">Studio</button><button data-tab="activity" aria-pressed="false">Activity</button></nav>
+<main><section id="focus">
+<div class="hero"><div class="hero-top"><span class="indicator"></span><span id="sessionLabel">Focus break</span></div><div id="clock">25<span> min</span></div>
+<p id="sessionDesc">Pause YouTube across your tabs.</p>
+<div class="session-actions"><select id="focusMinutes" aria-label="Break duration"><option value="15">15 min</option><option value="25">25 min</option><option value="50">50 min</option><option value="90">90 min</option></select><button id="sessionBtn">Start break</button></div></div>
+<h2>Quick controls</h2><div class="rows" id="quickRows"></div>
+<button class="activity-link" id="todayLink"><span>Watch time today</span><strong id="today">0 min</strong><b aria-hidden="true">›</b></button></section>
+<section hidden id="filters"><h2>Feed filters</h2><div class="rows" id="filterRows"></div>
+<h2>Hidden channels</h2><form id="channelForm"><label for="channel">Channel name or @handle</label><div class="entry"><input id="channel" maxlength="120" autocomplete="off" placeholder="@channel"><button>Add</button></div></form><ul id="channelList"></ul></section>
+<section hidden id="studio"><h2>Appearance</h2><div class="rows">
+<label class="row">YouTube theme<select id="theme"><option value="native">YouTube default</option><option value="forest">Forest</option><option value="dusk">Dusk</option><option value="paper">Warm paper</option></select></label>
+<label class="row">Seek bar colour<select id="accent"><option value="native">YouTube default</option><option value="mint">Mint</option><option value="amber">Amber</option><option value="violet">Violet</option></select></label>
+<label class="row">Seek handle<select id="marker"><option value="native">Round</option><option value="diamond">Diamond</option><option value="bar">Bar</option></select></label></div>
+<h2>Layout & playback</h2><div class="rows" id="studioRows"></div></section>
+<section hidden id="activity"><h2>Watch time</h2><div class="history"><p>Last 7 days</p><strong id="total">0 min</strong><div id="chart" aria-label="Daily watch time"></div></div><h2>History settings</h2><div id="trackingRows" class="rows"></div><button class="clear" id="clear">Clear viewing totals</button></section>
+<p id="notice" role="status"></p></main>
+</body></html>

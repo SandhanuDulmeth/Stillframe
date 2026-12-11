@@ -1,0 +1,31 @@
+/* Scope every preference to the document where it is enabled. */
+html[sf-shorts] :is(ytd-reel-shelf-renderer,ytm-reel-shelf-renderer,ytd-reel-item-renderer,ytm-reel-item-renderer,ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2,yt-shorts-view-model,ytd-rich-shelf-renderer[is-shorts],a[href^="/shorts/"],a[href="/shorts"]) {display:none!important}
+html[sf-shorts] :is(ytd-rich-item-renderer,ytd-video-renderer,ytd-grid-video-renderer,ytd-compact-video-renderer,ytd-playlist-video-renderer,yt-lockup-view-model,ytm-video-with-context-renderer,ytm-compact-video-renderer,ytm-rich-item-renderer):has(:is(a#thumbnail,a#video-title,a.yt-lockup-view-model__content-image,a.media-item-thumbnail-container)[href*="/shorts/"],ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2) {display:none!important}
+html[sf-shorts] :is(ytd-guide-entry-renderer,ytd-mini-guide-entry-renderer,ytm-pivot-bar-item-renderer,yt-tab-shape,tp-yt-paper-tab,ytm-tab-renderer):has(a:is([href="/shorts"],[href^="/shorts/"],[href$="/shorts"])) {display:none!important}
+html[sf-shorts] :is(yt-tab-shape,tp-yt-paper-tab,ytm-tab-renderer):is([tab-title="Shorts" i],[aria-label="Shorts" i]),
+html[sf-shorts] :is(ytd-guide-entry-renderer,ytd-mini-guide-entry-renderer,ytm-pivot-bar-item-renderer):has([title="Shorts" i],[aria-label="Shorts" i]),
+html[sf-shorts] :is(ytd-video-renderer,ytd-rich-item-renderer,yt-lockup-view-model,ytm-rich-item-renderer):has(a#video-title-link[href*="/shorts/"],a.yt-lockup-metadata-view-model__title[href*="/shorts/"]) {display:none!important}
+html[sf-shorts] :is(ytd-rich-section-renderer,ytd-shelf-renderer,grid-shelf-view-model,ytm-rich-section-renderer):has(ytd-reel-shelf-renderer,ytd-rich-shelf-renderer[is-shorts],ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2) {display:none!important}
+html[sf-comments] :is(ytd-comments,#comments,ytm-comments-entry-point-header-renderer,ytm-comment-section-renderer),
+html[sf-related] :is(#related,ytd-watch-next-secondary-results-renderer,ytm-item-section-renderer[section-identifier="related-items"]),
+html[sf-home] :is(ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,ytm-browse ytm-rich-grid-renderer),
+html[sf-endcards] :is(.ytp-ce-element,.ytp-endscreen-content),
+html[sf-ads] :is(ytd-display-ad-renderer,ytd-promoted-sparkles-web-renderer,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytm-promoted-sparkles-web-renderer,#masthead-ad,.ytp-ad-overlay-container),
+html[sf-ads] :is(ytd-rich-item-renderer,ytd-video-renderer):has(ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer),
+[data-stillframe-channel-hidden] {display:none!important}
+html[sf-theme] :is(ytd-app,ytm-app,ytd-watch-flexy,ytd-browse,ytd-masthead,#guide-content,ytm-mobile-topbar-renderer) {background-color:var(--sf-surface)!important;color:var(--sf-text)!important}
+html[sf-theme],html[sf-theme] :is(ytd-app,ytm-app) {--yt-spec-base-background:var(--sf-surface)!important;--yt-spec-raised-background:var(--sf-panel)!important;--yt-spec-brand-background-primary:var(--sf-surface)!important;--yt-spec-text-primary:var(--sf-text)!important;--yt-spec-text-secondary:var(--sf-muted)!important}
+html[sf-theme="dusk"] {--sf-surface:#192337;--sf-panel:#243149;--sf-text:#eef2fb;--sf-muted:#b7c8df}
+html[sf-theme="forest"] {--sf-surface:#172b25;--sf-panel:#223b31;--sf-text:#eff8ea;--sf-muted:#b3cbbd}
+html[sf-theme="paper"] {--sf-surface:#f3ecdf;--sf-panel:#fff9ed;--sf-text:#302b24;--sf-muted:#655d51}
+html[sf-compact] ytd-rich-grid-renderer {--ytd-rich-grid-item-max-width:255px!important;--ytd-rich-grid-item-min-width:175px!important}
+html[sf-compact] :is(ytd-video-renderer,ytd-compact-video-renderer) {margin-bottom:3px!important}
+html[sf-accent] :is(.ytp-play-progress,.ytp-scrubber-button) {background:var(--sf-accent)!important}
+html[sf-accent="mint"] {--sf-accent:#47cba4} html[sf-accent="amber"] {--sf-accent:#ffb34c} html[sf-accent="violet"] {--sf-accent:#b593ff}
+html[sf-marker="diamond"] .ytp-scrubber-button {border-radius:2px!important;rotate:45deg}
+html[sf-marker="bar"] .ytp-scrubber-button {border-radius:2px!important;width:5px!important;height:15px!important}
+#sf-player-tools {display:flex;align-items:center;gap:6px;margin:8px 0;font:500 13px system-ui;color:var(--yt-spec-text-primary,#888)}
+#sf-player-tools button,#sf-player-tools select {color:inherit;background:transparent;border:1px solid #84948c;border-radius:20px;padding:5px 10px;cursor:pointer;font:inherit}
+#sf-player-tools option {color:#172922;background:white}
+html[sf-locked] {overflow:hidden!important}
+html[sf-locked] body > :not(stillframe-break) {visibility:hidden!important}
